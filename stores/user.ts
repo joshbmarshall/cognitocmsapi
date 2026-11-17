@@ -80,9 +80,6 @@ export const useUserStore = defineStore('user', () => {
     }
   }
   const isLoggedIn = (): boolean => {
-    if (!user.value.id) {
-      logout()
-    }
     return !!access_token.value
   }
   const checkLoggedIn = () => {
@@ -97,6 +94,11 @@ export const useUserStore = defineStore('user', () => {
       return true
     }
     return config.profile.change_date_of_birth
+  }
+
+  // Self-heal stale sessions (tokens present but no user record).
+  if (access_token.value && !user.value.id) {
+    logout()
   }
 
   return { access_token, refresh_token, redirect_after_login, auth_fingerprint, oauth2_state, user, link_active, baseURL, getAuthFingerprint, setAccessToken, setRefreshToken, setRedirectAfterLogin, logout, isLoggedIn, checkLoggedIn, canEditDateOfBirth }
