@@ -95,6 +95,10 @@ class EventEvent extends CognitoBase {
 
   terms_and_conditions: string[]
   combined_terms: string
+  extra_waiver_acknowledgements: {
+    id: string
+    acknowledgement: string
+  }[]
 
   credit_balance: number
 
@@ -161,6 +165,7 @@ class EventEvent extends CognitoBase {
     this.payment_methods = []
     this.terms_and_conditions = []
     this.combined_terms = ''
+    this.extra_waiver_acknowledgements = []
     this.credit_balance = 0
 
     Object.assign(this, source)
